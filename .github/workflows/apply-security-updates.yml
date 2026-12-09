@@ -22,14 +22,15 @@ jobs:
       - name: Resolve security updates
         run: |
           npm pkg set 'overrides.tar=^8.0.2'
+          npm pkg set 'overrides.replace-in-file.glob=^14.0.6' 'overrides.readdir-glob.minimatch=^11.0.8'
           npm install --package-lock-only --ignore-scripts --no-audit
           npm audit fix --package-lock-only --ignore-scripts || echo "::warning::Remaining findings will be checked below"
       - name: Install and build
         run: |
           npm ci
           npm run build
-      - name: Require no high or critical vulnerabilities
-        run: npm audit --omit=dev --audit-level=high
+      - name: Require no moderate, high or critical vulnerabilities
+        run: npm audit --omit=dev --audit-level=moderate
       - name: Commit verified dependencies
         run: |
           git config user.name 'github-actions[bot]'
